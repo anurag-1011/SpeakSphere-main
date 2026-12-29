@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import useLogin from "../hooks/useLogin";
+import { errorMessage } from "../lib/utils";
 import { Link } from "react-router";
 import { ShipWheelIcon } from "lucide-react";
 
@@ -36,7 +37,7 @@ function LoginPage() {
           {/* ERROR MESSAGE DISPLAY */}
           {error && (
             <div className="alert alert-error mb-4">
-              <span>{error.response.data.message}</span>
+              <span>{errorMessage(error)}</span>
             </div>
           )}
 

@@ -37,7 +37,7 @@ function CallPage() {
 
   useEffect(() => {
     const initCall = async () => {
-      if (!tokenData.token || !authUser || !callId) return;
+      if (!tokenData?.token || !authUser || !callId) return;
       try {
         console.log("Intializing Stream Video Call");
 
@@ -98,7 +98,13 @@ const CallContent = () => {
 
   const navigate = useNavigate();
 
-  if (callingState === CallingState.LEFT) return navigate("/");
+  const hasLeft = callingState === CallingState.LEFT;
+
+  useEffect(() => {
+    if (hasLeft) navigate("/");
+  }, [hasLeft, navigate]);
+
+  if (hasLeft) return null;
 
   return (
     <StreamTheme>

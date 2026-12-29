@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ShipWheelIcon } from "lucide-react";
 import { Link } from "react-router";
 import useSignup from "../hooks/useSignup";
+import { errorMessage } from "../lib/utils";
 
 const SignUpPage = () => {
   const [signupData, setSignupData] = useState({
@@ -36,7 +37,7 @@ const SignUpPage = () => {
           {/* ERROR MESSAGE IF ANY */}
           {error && (
             <div className="alert alert-error mb-4">
-              <span>{error.response.data.message}</span>
+              <span>{errorMessage(error)}</span>
             </div>
           )}
 
