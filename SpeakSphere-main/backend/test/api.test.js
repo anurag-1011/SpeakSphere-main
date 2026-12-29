@@ -128,3 +128,16 @@ test("logout clears the session cookie", async () => {
   const res = await call("POST", "/auth/logout");
   assert.match(res.headers.get("set-cookie"), /^jwt=;.*HttpOnly.*SameSite=Strict/i);
 });
+
+test("the sender is told when a friend request is accepted", async () => {
+  const accepted = { _id: "r1", recipient: { fullName: "Bea" } };
+  const find = mock.method(FriendRequest, "find", (query) => ({
+    populate: async () => (query.status === "accepted" ? [accepted] : []),
+  }));
+  const res = await call("GET", "/users/friend-requests");
+  assert.deepEqual(res.body, { incomingReqs: [], acceptedReqs: [accepted] });
+  assert.deepEqual(find.mock.calls[1].arguments[0], {
+    sender: me.id,
+    status: "accepted",
+  });
+});
