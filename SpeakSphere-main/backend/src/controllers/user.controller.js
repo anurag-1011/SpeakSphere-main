@@ -12,7 +12,9 @@ export async function getRecommendedUsers(req, res) {
         { _id: { $nin: currentUser.friends } }, //excluding the current user's friends
         { isOnboarded: true },
       ],
-    });
+    }).select(
+      "fullName profilePic bio nativeLanguage learningLanguage location"
+    );
     res.status(200).json(recommendedUsers);
   } catch (error) {
     console.error("Error in getRecommendedUsers controller ", error.message);

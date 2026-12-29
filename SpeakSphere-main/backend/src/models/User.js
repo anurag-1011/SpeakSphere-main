@@ -48,7 +48,16 @@ const userSchema = mongoose.Schema(
       },
     ],
   },
-  { timeStamps: true }
+  {
+    timestamps: true,
+    // the password hash must never leave the server
+    toJSON: {
+      transform: (doc, ret) => {
+        delete ret.password;
+        return ret;
+      },
+    },
+  }
 );
 
 // prehook
