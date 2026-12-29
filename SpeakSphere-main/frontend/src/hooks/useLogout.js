@@ -10,7 +10,13 @@ const useLogout = () => {
     error,
   } = useMutation({
     mutationFn: logout,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["authUser"] }),
+    onSuccess: () => {
+      queryClient.setQueryData(["authUser"], null);
+      // drop the friends list and chat token before someone else logs in
+      queryClient.removeQueries({
+        predicate: (query) => query.queryKey[0] !== "authUser",
+      });
+    },
   });
 
   return { logoutMutation, isPending, error };
