@@ -1,191 +1,56 @@
-# 🗣️ SpeakSphere
+# SpeakSphere
 
-<p align="center">
-  <b>🌍 Connect. Learn. Speak. — A modern MERN stack app for global language exchange.</b>
-</p>
+A language exchange web app. People set the language they speak and the one they are learning, find partners, send friend requests, then chat and make video calls.
 
-<p align="center">
-  <a href="https://github.com/Prakhardiwaker/SpeakSphere/stargazers">
-    <img src="https://img.shields.io/github/stars/Prakhardiwaker/SpeakSphere?style=flat&color=yellow" alt="Stars" />
-  </a>
-  <a href="https://github.com/Prakhardiwaker/SpeakSphere/issues">
-    <img src="https://img.shields.io/github/issues/Prakhardiwaker/SpeakSphere?color=blue" alt="Issues" />
-  </a>
-  <a href="https://github.com/Prakhardiwaker/SpeakSphere/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/Prakhardiwaker/SpeakSphere?color=green" alt="License" />
-  </a>
-</p>
+![Home page](images/Screenshot_14-7-2025_115358_streamify-ab4y.onrender.com.jpeg)
 
----
+| Onboarding | Chat | Video call |
+|---|---|---|
+| ![Onboarding](images/Screenshot_14-7-2025_11569_streamify-ab4y.onrender.com.jpeg) | ![Chat](images/Screenshot_14-7-2025_11537_streamify-ab4y.onrender.com.jpeg) | ![Video call](images/Screenshot_14-7-2025_115051_streamify-ab4y.onrender.com.jpeg) |
 
-## 🔗 Live Demo
+## Features
 
-[🚀 Click here to try SpeakSphere](https://streamify-ab4y.onrender.com)
+- Sign up and log in, with the session in an HTTP-only cookie
+- Profile setup and suggested language partners
+- Friend requests, with a notice when one is accepted
+- Text chat and video calls through [Stream](https://getstream.io)
+- A choice of colour themes, remembered on the device
 
----
+**Stack:** React 19, Vite, TanStack Query, Zustand, Tailwind CSS and daisyUI. Node.js, Express and MongoDB (Mongoose) on the server.
 
-## 🚀 Application Showcase
+## Run it locally
 
-Below are key sections of the application with modern interface designs.
-
----
-
-### 📲 Onboarding Flow
-
-<p align="center">
-  <img src="images\Screenshot_14-7-2025_11569_streamify-ab4y.onrender.com.jpeg" alt="Onboarding Flow" width="80%">
-</p>
-
-
----
-
-### 💬 Chat Interface
-
-<p align="center">
-  <img src="images\Screenshot_14-7-2025_11537_streamify-ab4y.onrender.com.jpeg" alt="Chat Interface" width="80%" style="border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.2);" />
-</p>
-
----
-
-### 📹 Video Call
-
-<p align="center">
-  <img src="images\Screenshot_14-7-2025_115051_streamify-ab4y.onrender.com.jpeg" alt="Video Call" width="80%" style="border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.2);" />
-</p>
-
----
-
-### 🏠 Home Page
-
-<p align="center">
-  <img src="images\Screenshot_14-7-2025_115358_streamify-ab4y.onrender.com.jpeg" alt="Home Page" width="80%" style="border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.2);" />
-</p>
-
-## 🚀 Features
-
-- 🔐 Secure Sign Up / Log In with JWT Auth
-- 🧭 Guided onboarding for new users
-- 👥 Friend request & connection system
-- 🔔 Realtime notifications
-- 💬 Text chat using **Stream Chat**
-- 🎥 Video calling powered by **Stream Video**
-- 🎨 **Custom theme selector** (dark/light/system themes)
-- 📜 Privacy Policies & user-friendly pages
-- 🌐 Responsive and mobile-friendly design
-
----
-
-## 🛠️ Tech Stack
-
-### 🔹 Frontend
-
-- **React 19**
-- **Tailwind CSS**
-- **React Router v7**
-- **Zustand** (state management)
-- **Framer Motion** (animations)
-- **@tanstack/react-query**
-- **Lucide React** (icons)
-- **React Hot Toast**
-- **@stream-io/video-react-sdk**
-- **stream-chat-react**
-- **Custom Theme Selector (Tailwind + Zustand)**
-
-### 🔸 Backend
-
-- **Node.js + Express**
-- **MongoDB + Mongoose**
-- **JWT for authentication**
-- **dotenv, cors, cookie-parser**
-- **bcryptjs**
-- **Stream Chat SDK (Node)**
-
-## 🧪 Setup Instructions
-
-### 📦 Requirements
-
-- Node.js + npm
-- MongoDB (local or Atlas)
-- Stream API credentials
-
----
-
-### 📁 Clone the Repository
+You need Node.js 20.19 or later, a MongoDB database, and a free Stream account for the API key and secret.
 
 ```bash
-git clone https://github.com/your-username/speaksphere.git
-cd speaksphere
-```
+git clone https://github.com/anurag-1011/SpeakSphere-main.git
+cd SpeakSphere-main/SpeakSphere-main
 
-```
-----
-### 🗂️ Folder Structure
-speaksphere/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   │   ├── App.jsx
-│   │   │   ├── OnboardingPage.jsx
-│   │   │   ├── NotificationsPage.jsx
-│   │   │   ├── Friends.jsx
-│   │   │   ├── SignUpPage.jsx
-│   │   │   ├── PrivacyPolicies.jsx
-│   │   │   └── ThemeSelector.jsx
-│   └── ...
-│
-└── backend/
-    ├── models/
-    ├── routes/
-    ├── controllers/
-    ├── server.js
-    └── ...
-```
-
----
-
-## ⚙️ Install Dependencies
-
-Frontend-
-
-```
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-Backend-
-
-```
+# 1. API, on http://localhost:5001
 cd backend
 npm install
+cp .env.example .env      # then fill in the values
+npm run dev
+
+# 2. Website, on http://localhost:5173 (in a second terminal)
+cd frontend
+npm install
+cp .env.example .env      # then fill in the Stream API key
 npm run dev
 ```
 
----
+Keep the API on port 5001: in development the website looks for it there.
 
-## 🔐 Backend .env Example-
+## Tests
 
-MONGO_URI=your-mongodb-uri
+`npm test` in `backend` runs the API tests. They need no database and no Stream account.
 
-JWT_SECRET=your-jwt-secret
+## Deploy
 
-STREAM_API_KEY=your-stream-api-key
+With `NODE_ENV=production` the server also serves the built website, so one Node host is enough: run `npm run build`, then `npm start`, from this folder. Set the values from both `.env.example` files on the host; `VITE_STREAM_API_KEY` must be set before the build.
 
-STREAM_API_SECRET=your-stream-api-secret
+`vercel.json` publishes the website only. Login needs the API, so that setup does not work on its own.
 
----
+## Credits
 
-```
-
-🌐 Contact
----
-
-[💻 GitHub](https://github.com/Prakhardiwaker)
-[🔗 LinkedIn](https://www.linkedin.com/in/prakhar-diwaker-261271122/)
-
----
-```
+Based on [SpeakSphere](https://github.com/Prakhardiwaker/SpeakSphere) by Prakhar Diwaker.
