@@ -2,11 +2,19 @@ import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 import { upsertStreamUser } from "../lib/stream.js";
 
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: "strict",
+  secure: process.env.NODE_ENV === "production",
+};
+
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+
 export async function signup(req, res) {
   const { fullName, email, password } = req.body;
 
   try {
-    if (!email || !fullName || !password) {
+    if (![email, fullName, password].every(isText)) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -59,10 +67,8 @@ export async function signup(req, res) {
     );
 
     res.cookie("jwt", token, {
+      ...cookieOptions,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      httpOnly: true,
-      sameSite: "strict",
-      secure: process.env.NODE_ENV === "production",
     });
 
     res.status(201).json({ success: true, user: newUser });
@@ -76,7 +82,7 @@ export async function login(req, res) {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (![email, password].every(isText)) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -92,10 +98,8 @@ export async function login(req, res) {
     });
 
     res.cookie("jwt", token, {
+      ...cookieOptions,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      httpOnly: true,
-      sameSite: "strict",
-      secure: process.env.NODE_ENV === "production",
     });
 
     res.status(200).json({ success: true, user });
@@ -106,7 +110,7 @@ export async function login(req, res) {
 }
 
 export async function logout(req, res) {
-  res.clearCookie("jwt");
+  res.clearCookie("jwt", cookieOptions);
   res.status(200).json({ success: true, message: "Logout Successful" });
 }
 

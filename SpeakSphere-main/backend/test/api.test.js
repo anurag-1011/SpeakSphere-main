@@ -102,3 +102,29 @@ test("onboarding changes only the profile fields", async () => {
     isOnboarded: true,
   });
 });
+
+test("a missing, broken or expired session is 401", async () => {
+  const expired = jwt.sign({ userId: me._id }, "test-secret", { expiresIn: -1 });
+  for (const headers of [
+    {},
+    { Cookie: "jwt=not-a-token" },
+    { Cookie: `jwt=${expired}` },
+  ]) {
+    assert.equal((await call("GET", "/auth/me", undefined, headers)).status, 401);
+  }
+});
+
+test("login refuses a query object in place of an email", async () => {
+  const find = mock.method(User, "findOne", async () => null);
+  const res = await call("POST", "/auth/login", {
+    email: { $gt: "" },
+    password: "secret1",
+  });
+  assert.equal(res.status, 400);
+  assert.equal(find.mock.callCount(), 0);
+});
+
+test("logout clears the session cookie", async () => {
+  const res = await call("POST", "/auth/logout");
+  assert.match(res.headers.get("set-cookie"), /^jwt=;.*HttpOnly.*SameSite=Strict/i);
+});

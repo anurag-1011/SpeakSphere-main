@@ -13,12 +13,6 @@ export const protectRoute = async (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
 
-    if (!decoded) {
-      return res
-        .status(401)
-        .json({ message: "Unauthorized - Invalid token provided" });
-    }
-
     const user = await User.findById(decoded.userId).select("-password");
 
     if (!user) {
@@ -29,6 +23,11 @@ export const protectRoute = async (req, res, next) => {
 
     next();
   } catch (error) {
+    if (error instanceof jwt.JsonWebTokenError) {
+      return res
+        .status(401)
+        .json({ message: "Unauthorized - Invalid or expired token" });
+    }
     console.log("Error in protectRoute middleware ", error);
     res.status(500).json({ message: "Internal Server Error" });
   }
