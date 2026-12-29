@@ -114,8 +114,14 @@ export async function onboard(req, res) {
   try {
     const userId = req.user._id;
 
-    const { fullName, bio, nativeLanguage, learningLanguage, location } =
-      req.body;
+    const {
+      fullName,
+      bio,
+      nativeLanguage,
+      learningLanguage,
+      location,
+      profilePic,
+    } = req.body;
 
     if (
       !fullName ||
@@ -129,7 +135,7 @@ export async function onboard(req, res) {
         missingFields: [
           !fullName && "fullName",
           !bio && "bio",
-          !nativeLanguage && "nativeLangauge",
+          !nativeLanguage && "nativeLanguage",
           !learningLanguage && "learningLanguage",
           !location && "location",
         ].filter(Boolean),
@@ -139,7 +145,12 @@ export async function onboard(req, res) {
     const updatedUser = await User.findByIdAndUpdate(
       userId,
       {
-        ...req.body,
+        fullName,
+        bio,
+        nativeLanguage,
+        learningLanguage,
+        location,
+        ...(profilePic && { profilePic }),
         isOnboarded: true,
       },
       { new: true }

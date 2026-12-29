@@ -80,3 +80,25 @@ test("suggested users come without email or password", async () => {
   assert.ok(fields.includes("fullName"));
   assert.ok(!fields.includes("email") && !fields.includes("password"));
 });
+
+test("onboarding changes only the profile fields", async () => {
+  const update = mock.method(User, "findByIdAndUpdate", async () => me);
+  const profile = {
+    fullName: "Asha",
+    bio: "Hello",
+    nativeLanguage: "hindi",
+    learningLanguage: "french",
+    location: "Lucknow",
+  };
+  const res = await call("POST", "/auth/onboarding", {
+    ...profile,
+    email: "someone@else.com",
+    password: "plain-text",
+    friends: ["64b000000000000000000001"],
+  });
+  assert.equal(res.status, 200);
+  assert.deepEqual(update.mock.calls[0].arguments[1], {
+    ...profile,
+    isOnboarded: true,
+  });
+});
